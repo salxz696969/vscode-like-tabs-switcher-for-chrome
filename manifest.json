@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Recent Tabs",
+  "name": "VS Code-like Tabs Switcher for Chrome",
   "version": "1.0.0",
   "description": "Ctrl+Tab through recently used tabs, the way VS Code does it.",
   "minimum_chrome_version": "121",

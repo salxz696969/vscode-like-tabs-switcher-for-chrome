@@ -1,4 +1,4 @@
-# Recent Tabs
+# VS Code-like Tabs Switcher for Chrome
 
 Ctrl+Tab in Chrome, the way VS Code does it.
 
