@@ -28,6 +28,7 @@ chrome.developerPrivate.updateExtensionCommand({ extensionId: 'jnigpcpcndjmjhdel
 
 To check it, open a few websites and tap **Ctrl+Tab**: you should go back to the last tab you used.
 If Ctrl+Tab still goes to the next tab in the row, repeat step 4.
+
 ## Limits
 
 - Chrome does not let extensions draw on its own pages (`chrome://`, the new tab page, the Web Store), or see
