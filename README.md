@@ -7,6 +7,7 @@ Ctrl+Tab in Chrome, the way VS Code does it.
 - **Ctrl+Shift+Tab** moves up. The arrow keys and the mouse work too.
 
 The list covers the current window and follows Chrome's light or dark mode.
+App windows, such as installed web apps, have no tabs. They get Ctrl+Tab themselves.
 
 ## Install
 

@@ -129,9 +129,23 @@ async function openOverlay(session, held) {
   return reply;
 }
 
+// Runs in the page. Chrome gives the shortcut to the extension only, so this presses it again there.
+function pressInPage(shiftKey) {
+  (document.activeElement ?? document).dispatchEvent(new KeyboardEvent('keydown', {
+    key: 'Tab', code: 'Tab', ctrlKey: true, shiftKey, bubbles: true, cancelable: true, composed: true,
+  }));
+}
+
 async function press(delta, tab) {
   const windowId = tab?.windowId ?? (await chrome.windows.getLastFocused({ windowTypes: ['normal'] })).id;
   if (state.session && state.session.windowId !== windowId) await finish(false);
+  // App windows and pop-ups have no tabs, so the shortcut belongs to the page.
+  if (tab && (await chrome.windows.get(windowId)).type !== 'normal') {
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id }, func: pressInPage, args: [delta < 0], injectImmediately: true,
+    });
+    return;
+  }
   if (!state.session) {
     const ids = (await tabsByRecency(windowId)).map((t) => t.id);
     if (ids.length < 2) return;
