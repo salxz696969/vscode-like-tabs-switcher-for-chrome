@@ -1,15 +1,14 @@
 {
   "manifest_version": 3,
   "name": "VS Code-like Tabs Switcher for Chrome",
-  "version": "1.0.0",
-  "description": "Ctrl+Tab through recently used tabs, the way VS Code does it.",
+  "version": "1.1.0",
+  "description": "Jump to the last-used tab with Ctrl+Tab, then continue in tab strip order.",
   "minimum_chrome_version": "121",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0rIhNadRM9zqjx76JSbXP3WkTLKWUOkAC/C5qY2i4YCHgfZrSEMVqqzl8IKo6GnGFE9f+8dDk/8EGjbDTjkHxbeh7QfVLfBt8ECeJi92h68ygPQg05tNiTi0kgVNFIxXzEluDLK/W3RpcZo8d4uB2ogirvDCzw3A3FlzYL3YM5GDmyK+fKjR0WU0ljYXuC9yY+D1uOkMKNWLCaFLOPpxIY0umPe6uLAZgbOKLZI2wcF3S6vB5t6Uq0JbDmbrVO+m2ATn4MO54CkSTdY2rr9HITuI9GwHKRtU0Sv6ePx4nXxlumZEAb+aeRBtlF9SLv+TnZolaI7uiwF0qLPa+gdgrQIDAQAB",
   "permissions": [
-    "tabs",
     "storage",
     "scripting",
-    "favicon"
+    "tabGroups"
   ],
   "host_permissions": [
     "<all_urls>"
@@ -23,7 +22,6 @@
         "<all_urls>"
       ],
       "js": [
-        "theme.js",
         "content.js"
       ],
       "run_at": "document_start",
@@ -34,10 +32,10 @@
   ],
   "commands": {
     "next-recent-tab": {
-      "description": "Next recently used tab (Ctrl+Tab)"
+      "description": "Jump to the last-used tab, then move right (Ctrl+Tab)"
     },
     "previous-recent-tab": {
-      "description": "Previous recently used tab (Ctrl+Shift+Tab)"
+      "description": "Move left in the tab strip (Ctrl+Shift+Tab)"
     }
   }
 }

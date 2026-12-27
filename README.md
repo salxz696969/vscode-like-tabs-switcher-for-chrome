@@ -1,13 +1,8 @@
 # VS Code-like Tabs Switcher for Chrome
 
-Ctrl+Tab in Chrome, the way VS Code does it.
-
-- Tap **Ctrl+Tab** to go to the last tab you used. Tap again to come back.
-- Hold **Ctrl** and keep pressing **Tab** to move down the list. Release Ctrl to switch.
-- **Ctrl+Shift+Tab** moves up. The arrow keys and the mouse work too.
-
-The list covers the current window and follows Chrome's light or dark mode.
-App windows, such as installed web apps, have no tabs. They get Ctrl+Tab themselves.
+- Press **Ctrl+Tab** to switch immediately to the last tab you used in the current window.
+- Keep holding **Ctrl** and press **Tab** again to move right in tab-strip order, wrapping at the end. Release **Ctrl** to start fresh.
+- **Ctrl+Shift+Tab** moves left in tab-strip order. Switching happens directly on the tab strip.
 
 ## Install
 
@@ -26,11 +21,10 @@ chrome.developerPrivate.updateExtensionCommand({ extensionId: 'jnigpcpcndjmjhdel
 chrome.developerPrivate.updateExtensionCommand({ extensionId: 'jnigpcpcndjmjhdelcallpajmipfabnf', commandName: 'previous-recent-tab', keybinding: 'Ctrl+Shift+Tab' });
 ```
 
-To check it, open a few websites and tap **Ctrl+Tab**: you should go back to the last tab you used.
-If Ctrl+Tab still goes to the next tab in the row, repeat step 4.
+To update a copy loaded from your checkout, click **Reload** on the extension's card in `chrome://extensions`. The existing shortcuts carry over.
+
+To check it, open three tabs, select the first and then the third. Press **Ctrl+Tab** to jump to the first, then press **Tab** again while still holding **Ctrl** to move to the second.
 
 ## Limits
 
-- Chrome does not let extensions draw on its own pages (`chrome://`, the new tab page, the Web Store), or see
-  the Ctrl key while the address bar is focused. There, Ctrl+Tab switches straight away without a list first.
-- The colors in `theme.js` are Chrome's defaults. If you pick another Chrome theme color, change them there.
+- On Chrome's own pages, the Chrome Web Store, and when the address bar has focus, Chrome withholds Ctrl key releases from extensions. Presses within 1.2 seconds can count as part of the same hold there.
